@@ -1,7 +1,9 @@
-using UnityEngine;
+using System.Linq;
 using TMPro;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using static EnemyPatrol;
 
 /// <summary>
 /// Главный менеджер игры. Отвечает за таймер, условия победы и сохранение рекордов.
@@ -22,6 +24,7 @@ public class GameManager : MonoBehaviour
 
     public GameObject TextTimer;
     public TextMeshProUGUI BestTimeOnGame;
+    public TextMeshProUGUI CountLiveEnemy;
 
 
     void Awake() 
@@ -51,6 +54,18 @@ public class GameManager : MonoBehaviour
             timerText.text = string.Format("{0:00}:{1:00}.{2:00}s", minutes, Mathf.FloorToInt(remainingSeconds), Mathf.Min(Mathf.RoundToInt((remainingSeconds % 1F * 100)),99));
 
         }
+
+
+        //Количество живых скелетов
+        var enemyScripts = GameObject.FindGameObjectsWithTag("Enemies")
+            .Select(go => go.GetComponent<EnemyPatrol>())
+            .Where(script => script != null);
+        int normalEnemies = enemyScripts.Count(script => script.type == EnemyType.Normal);
+        int goldEnemies = enemyScripts.Count(script => script.type == EnemyType.Gold);
+        int resultCount = normalEnemies + goldEnemies;
+
+        CountLiveEnemy.text = resultCount.ToString();
+
 
 
         // Если все цели (кроме черных и красных) уничтожены — это ПОБЕДА

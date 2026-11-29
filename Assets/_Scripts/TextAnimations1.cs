@@ -8,7 +8,7 @@ public class TextAnimations1 : MonoBehaviour
     public TextMeshProUGUI TextPause;
 
     private Color defaultColor = Color.white;
-    private Color highColor = Color.lightGreen;
+    private Color highColor = Color.red;
 
     private float DurationAnimation = 0.2f;
     private float ScaleTextSize = 1.2f;

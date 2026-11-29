@@ -14,6 +14,7 @@ public class EndGameUI : MonoBehaviour
     public GameObject PanelWin;
     public GameObject PanelNewRecord;
     public TextMeshProUGUI finalTimeText;
+    public TextMeshProUGUI recordTimeText;
     //public TextMeshProUGUI bestTimeText;
     private SoundsMaster soundsMasterScript;
 
@@ -82,6 +83,7 @@ public class EndGameUI : MonoBehaviour
             if (finalTimeText != null)
         {
             finalTimeText.text = string.Format("{0:00}:{1:00}.{2:00}s", Mathf.FloorToInt(lastTime / 60F), Mathf.FloorToInt(lastTime % 60F), Mathf.Min(Mathf.RoundToInt((lastTime % 60F % 1F * 100)), 99));
+            if (recordTimeText != null) { recordTimeText.text = string.Format("{0:00}:{1:00}.{2:00}s", Mathf.FloorToInt(PlayerPrefs.GetFloat("BestTime") / 60F), Mathf.FloorToInt(PlayerPrefs.GetFloat("BestTime") % 60F), Mathf.Min(Mathf.RoundToInt((PlayerPrefs.GetFloat("BestTime") % 60F % 1F * 100)), 99)); }
         }
 
         // 3. Выводим лучший результат

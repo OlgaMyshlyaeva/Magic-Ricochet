@@ -88,7 +88,7 @@ public class EnemyPatrol : MonoBehaviour
         transform.Translate(Vector3.right * speed * 2 * _direction * Time.deltaTime);   //Переделано на "движение пока не встретят триггер"
         //float newX = _startPos.x + Mathf.Sin(Time.time * speed) * distance;
         //transform.position = new Vector3(newX, transform.position.y, transform.position.z);
-
+        if (transform.position.x>=7 || transform.position.x <= -7) { transform.position = new Vector3(0f, transform.position.y, transform.position.z); }
 
 
         //Отображение бара хп (для босса)
@@ -102,6 +102,9 @@ public class EnemyPatrol : MonoBehaviour
             if (health == 1) { spriteRenderer.sprite = BossBar1HP; }
 
         }
+
+
+
 
     }
 
