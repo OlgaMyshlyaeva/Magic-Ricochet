@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using TMPro;
 
 /// <summary>
@@ -15,6 +16,10 @@ public class EndGameUI : MonoBehaviour
     public GameObject PanelNewRecord;
     public TextMeshProUGUI finalTimeText;
     public TextMeshProUGUI recordTimeText;
+    public TextMeshProUGUI DeltaRecordTimeText;
+    public GameObject DeltaObject;
+    public Sprite DeltaGreen;
+    public Sprite DeltaPurple;
     //public TextMeshProUGUI bestTimeText;
     private SoundsMaster soundsMasterScript;
 
@@ -39,6 +44,9 @@ public class EndGameUI : MonoBehaviour
         float lastTime = PlayerPrefs.GetFloat("FinalTime", 0f);
         float bestTime = PlayerPrefs.GetFloat("BestTime", 0f);
         float lastBestTime = PlayerPrefs.GetFloat("LastBestTime", 0f);
+        float DeltaBestAbdLastBest = Mathf.Abs(bestTime - lastBestTime);
+        float DeltaLastAbdBestTime = Mathf.Abs(bestTime - lastTime);
+        Image DeltaObjectImage = DeltaObject.GetComponent<Image>();
 
         // Проверяем, был ли это выигрыш (логика из GameManager)
         // Для этого в GameManager.GameOver добавьте: PlayerPrefs.SetInt("IsWin", isWin ? 1 : 0);
@@ -84,16 +92,47 @@ public class EndGameUI : MonoBehaviour
         {
             finalTimeText.text = string.Format("{0:00}:{1:00}.{2:00}s", Mathf.FloorToInt(lastTime / 60F), Mathf.FloorToInt(lastTime % 60F), Mathf.Min(Mathf.RoundToInt((lastTime % 60F % 1F * 100)), 99));
             if (recordTimeText != null) { recordTimeText.text = string.Format("{0:00}:{1:00}.{2:00}s", Mathf.FloorToInt(PlayerPrefs.GetFloat("BestTime") / 60F), Mathf.FloorToInt(PlayerPrefs.GetFloat("BestTime") % 60F), Mathf.Min(Mathf.RoundToInt((PlayerPrefs.GetFloat("BestTime") % 60F % 1F * 100)), 99)); }
+
         }
 
         // 3. Выводим лучший результат
         if (lastBestTime > bestTime || lastBestTime==0f)
         {
             PanelNewRecord.SetActive(true);
+
+            //Вывод дельты (-)
+            if (lastBestTime != 0f)
+            {
+                DeltaObjectImage.sprite = DeltaGreen;
+                DeltaRecordTimeText.gameObject.SetActive(true);
+                DeltaObject.SetActive(true);
+                if ((DeltaBestAbdLastBest % 60F) < 10)
+                { DeltaRecordTimeText.text = string.Format("-{0:00}.{1:00}s", DeltaBestAbdLastBest % 60F, Mathf.Min(Mathf.RoundToInt((DeltaBestAbdLastBest % 60F % 1F * 100)), 99)); }
+                else
+                { DeltaRecordTimeText.text = string.Format("-{0:00}:{1:00}s", DeltaBestAbdLastBest / 60F, DeltaBestAbdLastBest % 60F); }
+            }
+            else
+            {
+                DeltaRecordTimeText.gameObject.SetActive(false);
+                DeltaObject.SetActive(false);
+            }
+
             lastBestTime = bestTime;
             PlayerPrefs.SetFloat("LastBestTime", lastBestTime);
         }
-        else { PanelNewRecord.SetActive(false); }
+        else 
+        { 
+            PanelNewRecord.SetActive(false);
+
+            //Вывод дельты (+)
+            DeltaObjectImage.sprite = DeltaPurple;
+            DeltaRecordTimeText.gameObject.SetActive(true);
+            DeltaObject.SetActive(true);
+            if ((DeltaLastAbdBestTime % 60F) < 10)
+            { DeltaRecordTimeText.text = string.Format("+{0:00}.{1:00}s", DeltaLastAbdBestTime % 60F, Mathf.Min(Mathf.RoundToInt((DeltaLastAbdBestTime % 60F % 1F * 100)), 99)); }
+            else
+            { DeltaRecordTimeText.text = string.Format("+{0:00}:{1:00}s", DeltaLastAbdBestTime / 60F, DeltaLastAbdBestTime % 60F); }
+        }
 
 
     }
@@ -108,5 +147,22 @@ public class EndGameUI : MonoBehaviour
     { 
         SceneManager.LoadScene(menuSceneName); 
     }
+
+    public void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.K)) 
+        {
+            PlayerPrefs.SetFloat("BestTime", 0f);
+            PlayerPrefs.SetFloat("LastBestTime", 0f);
+            DisplayResults();
+        }
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            PlayerPrefs.SetFloat("BestTime", 15f);
+            PlayerPrefs.SetFloat("LastBestTime", 15f);
+            DisplayResults();
+        }
+    }
+
 }
 

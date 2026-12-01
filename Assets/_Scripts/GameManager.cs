@@ -25,6 +25,7 @@ public class GameManager : MonoBehaviour
     public GameObject TextTimer;
     public TextMeshProUGUI BestTimeOnGame;
     public TextMeshProUGUI CountLiveEnemy;
+    public TextMeshProUGUI CountLiveEnemyOnStart;
 
 
     void Awake() 
@@ -36,6 +37,17 @@ public class GameManager : MonoBehaviour
     {
         if (BestTimeOnGame != null) { BestTimeOnGame.text = string.Format("{0:00}:{1:00}.{2:00}s", Mathf.FloorToInt(PlayerPrefs.GetFloat("BestTime") / 60F), Mathf.FloorToInt(PlayerPrefs.GetFloat("BestTime") % 60F), Mathf.Min(Mathf.RoundToInt((PlayerPrefs.GetFloat("BestTime") % 60F % 1F * 100)), 99));  }
         if (PlayerPrefs.GetFloat("BestTime") == 0f) { Besttime.SetActive(false); } else { Besttime.SetActive(true); }
+
+        //Количество скелетов на старте
+        var enemyScripts = GameObject.FindGameObjectsWithTag("Enemies")
+            .Select(go => go.GetComponent<EnemyPatrol>())
+            .Where(script => script != null);
+        int normalEnemies = enemyScripts.Count(script => script.type == EnemyType.Normal && script.isDead == false);
+        int goldEnemies = enemyScripts.Count(script => script.type == EnemyType.Gold && script.isDead == false);
+        int resultCount = normalEnemies + goldEnemies;
+
+        CountLiveEnemyOnStart.text = resultCount.ToString();
+
     }
 
     void Update()
@@ -60,8 +72,8 @@ public class GameManager : MonoBehaviour
         var enemyScripts = GameObject.FindGameObjectsWithTag("Enemies")
             .Select(go => go.GetComponent<EnemyPatrol>())
             .Where(script => script != null);
-        int normalEnemies = enemyScripts.Count(script => script.type == EnemyType.Normal);
-        int goldEnemies = enemyScripts.Count(script => script.type == EnemyType.Gold);
+        int normalEnemies = enemyScripts.Count(script => script.type == EnemyType.Normal && script.isDead == false);
+        int goldEnemies = enemyScripts.Count(script => script.type == EnemyType.Gold && script.isDead == false);
         int resultCount = normalEnemies + goldEnemies;
 
         CountLiveEnemy.text = resultCount.ToString();
@@ -142,7 +154,7 @@ public class GameManager : MonoBehaviour
         // 2. РЕКОРД ОБНОВЛЯЕТСЯ ТОЛЬКО ПРИ ПОБЕДЕ
         if (isWin)
         {
-            float bestTime = PlayerPrefs.GetFloat("BestTime", 999f);
+            float bestTime = PlayerPrefs.GetFloat("BestTime", 999f); 
             if (timer < bestTime)
             {
                 PlayerPrefs.SetFloat("BestTime", timer);
