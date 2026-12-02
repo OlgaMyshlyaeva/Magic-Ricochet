@@ -6,6 +6,9 @@ TagManager:
   tags:
   - Projectile
   - Enemies
+  - BackWallForDestroingBalls
+  - WallsForRicochet
+  - WallForSkeletMoving
   layers:
   - Default
   - TransparentFX
