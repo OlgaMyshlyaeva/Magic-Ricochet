@@ -45,8 +45,12 @@ public class EndGameUI : MonoBehaviour
         float bestTime = PlayerPrefs.GetFloat("BestTime", 0f);
         float lastBestTime = PlayerPrefs.GetFloat("LastBestTime", 0f);
         float DeltaBestAbdLastBest = Mathf.Abs(bestTime - lastBestTime);
-        float DeltaLastAbdBestTime = Mathf.Abs(bestTime - lastTime);
+        float DeltaLastAbdBestTime = Mathf.Abs(lastTime - bestTime);
         Image DeltaObjectImage = DeltaObject.GetComponent<Image>();
+
+        //Debug.Log((decimal)DeltaLastAbdBestTime);
+        //Debug.Log((DeltaLastAbdBestTime % 1F * 100));
+
 
         // Проверяем, был ли это выигрыш (логика из GameManager)
         // Для этого в GameManager.GameOver добавьте: PlayerPrefs.SetInt("IsWin", isWin ? 1 : 0);
@@ -90,8 +94,8 @@ public class EndGameUI : MonoBehaviour
             // 2. Выводим текущее время
             if (finalTimeText != null)
         {
-            finalTimeText.text = string.Format("{0:00}:{1:00}.{2:00}s", Mathf.FloorToInt(lastTime / 60F), Mathf.FloorToInt(lastTime % 60F), Mathf.Min(Mathf.RoundToInt((lastTime % 60F % 1F * 100)), 99));
-            if (recordTimeText != null) { recordTimeText.text = string.Format("{0:00}:{1:00}.{2:00}s", Mathf.FloorToInt(PlayerPrefs.GetFloat("BestTime") / 60F), Mathf.FloorToInt(PlayerPrefs.GetFloat("BestTime") % 60F), Mathf.Min(Mathf.RoundToInt((PlayerPrefs.GetFloat("BestTime") % 60F % 1F * 100)), 99)); }
+            finalTimeText.text = string.Format("{0:00}:{1:00}.{2:00}s", Mathf.FloorToInt(lastTime / 60F), Mathf.FloorToInt(lastTime % 60F), Mathf.Min((int)(lastTime % 60F % 1F * 100), 99));
+            if (recordTimeText != null) { recordTimeText.text = string.Format("{0:00}:{1:00}.{2:00}s", Mathf.FloorToInt(PlayerPrefs.GetFloat("BestTime") / 60F), Mathf.FloorToInt(PlayerPrefs.GetFloat("BestTime") % 60F), Mathf.Min((int)(PlayerPrefs.GetFloat("BestTime") % 60F % 1F * 100), 99)); }
 
         }
 
@@ -106,10 +110,10 @@ public class EndGameUI : MonoBehaviour
                 DeltaObjectImage.sprite = DeltaGreen;
                 DeltaRecordTimeText.gameObject.SetActive(true);
                 DeltaObject.SetActive(true);
-                if ((DeltaBestAbdLastBest % 60F) < 10)
-                { DeltaRecordTimeText.text = string.Format("-{0:00}.{1:00}s", DeltaBestAbdLastBest % 60F, Mathf.Min(Mathf.RoundToInt((DeltaBestAbdLastBest % 60F % 1F * 100)), 99)); }
+                if ((Mathf.FloorToInt(DeltaBestAbdLastBest)) < 100)
+                { DeltaRecordTimeText.text = string.Format("-{0:00}.{1:00}s", Mathf.FloorToInt(DeltaBestAbdLastBest) % 100F, Mathf.Min((int)(DeltaBestAbdLastBest % 60F % 1F * 100), 99)); }
                 else
-                { DeltaRecordTimeText.text = string.Format("-{0:00}:{1:00}s", DeltaBestAbdLastBest / 60F, DeltaBestAbdLastBest % 60F); }
+                { DeltaRecordTimeText.text = string.Format("-{0:00}s", Mathf.FloorToInt(DeltaBestAbdLastBest)); }
             }
             else
             {
@@ -128,10 +132,10 @@ public class EndGameUI : MonoBehaviour
             DeltaObjectImage.sprite = DeltaPurple;
             DeltaRecordTimeText.gameObject.SetActive(true);
             DeltaObject.SetActive(true);
-            if ((DeltaLastAbdBestTime % 60F) < 10)
-            { DeltaRecordTimeText.text = string.Format("+{0:00}.{1:00}s", DeltaLastAbdBestTime % 60F, Mathf.Min(Mathf.RoundToInt((DeltaLastAbdBestTime % 60F % 1F * 100)), 99)); }
+            if ((Mathf.FloorToInt(DeltaLastAbdBestTime)) < 100)
+            { DeltaRecordTimeText.text = string.Format("+{0:00}.{1:00}s", Mathf.FloorToInt(DeltaLastAbdBestTime) % 100F, Mathf.Min((int)(DeltaLastAbdBestTime % 60F % 1F * 100), 99)); }
             else
-            { DeltaRecordTimeText.text = string.Format("+{0:00}:{1:00}s", DeltaLastAbdBestTime / 60F, DeltaLastAbdBestTime % 60F); }
+            { DeltaRecordTimeText.text = string.Format("+{0:00}s", Mathf.FloorToInt(DeltaLastAbdBestTime)); }
         }
 
 
@@ -150,18 +154,16 @@ public class EndGameUI : MonoBehaviour
 
     public void Update()
     {
-        if (Input.GetKeyDown(KeyCode.K)) 
-        {
-            PlayerPrefs.SetFloat("BestTime", 0f);
-            PlayerPrefs.SetFloat("LastBestTime", 0f);
-            DisplayResults();
-        }
+        /*
         if (Input.GetKeyDown(KeyCode.P))
         {
-            PlayerPrefs.SetFloat("BestTime", 15f);
-            PlayerPrefs.SetFloat("LastBestTime", 15f);
+            PlayerPrefs.SetFloat("FinalTime", 35.730f);
+            PlayerPrefs.SetFloat("BestTime", 22.660f);
+            PlayerPrefs.SetFloat("LastBestTime", 22.660f);
             DisplayResults();
         }
+        */
+        
     }
 
 }
