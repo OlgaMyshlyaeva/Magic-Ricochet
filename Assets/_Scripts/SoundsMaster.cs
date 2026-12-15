@@ -23,6 +23,7 @@ public class SoundsMaster : MonoBehaviour
     public AudioClip Asimplebell;
     public AudioClip Scatteringofbones;
     public AudioClip Bonecrunching;
+    public AudioClip SoundWin;
 
     private AudioSource audioSource;
 
@@ -128,7 +129,10 @@ public class SoundsMaster : MonoBehaviour
     {
         audioSource.PlayOneShot(Bonecrunching);
     }
-
+    public void PlaySoundWin()      //Звук победы
+    {
+        audioSource.PlayOneShot(SoundWin);
+    }
 
 
 
