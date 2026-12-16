@@ -55,7 +55,7 @@ public class GameManager : MonoBehaviour
         if (!_isGameActive) return;
 
 
-        if (startingGame)
+        if (startingGame && CountLiveEnemy.text != "0")
         {
             timer = Time.deltaTime + timer;
         }

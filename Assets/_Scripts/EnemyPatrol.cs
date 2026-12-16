@@ -137,7 +137,7 @@ public class EnemyPatrol : MonoBehaviour
                     SpriteRenderer spriteRenderer = BossBar.GetComponent<SpriteRenderer>();
                     BossBar.gameObject.SetActive(false); spriteRenderer.enabled = false;
                 }
-
+                gameObject.layer = LayerMask.NameToLayer("DeadSkelet"); //Смена слоя, чтобы шары проходили насквозь
                 Die();
                 soundsMasterScript.PlaySoundScatteringofbones(); //Звук смерти скелета
             }

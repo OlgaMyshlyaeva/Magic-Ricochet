@@ -78,6 +78,10 @@ public class EndGameUI : MonoBehaviour
                 case 5: soundsMasterScript.PlaySoundSadtrombonecartoon(); break;
             }
         }
+        else
+        {
+            soundsMasterScript.PlaySoundWin();
+        }
 
         // 1. Устанавливаем заголовок
         if (isWin == false)

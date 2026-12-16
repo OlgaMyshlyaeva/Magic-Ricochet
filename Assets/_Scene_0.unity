@@ -1539,6 +1539,7 @@ MonoBehaviour:
   Asimplebell: {fileID: 8300000, guid: 4ed8b226b87b51c4ebf601098ba00275, type: 3}
   Scatteringofbones: {fileID: 8300000, guid: abf7b71637edee942a08522bb8ffd9d4, type: 3}
   Bonecrunching: {fileID: 8300000, guid: 9667c9f3e31f44340b60f64e0298fda4, type: 3}
+  SoundWin: {fileID: 8300000, guid: 7f32d999201ab7e47aae4f1ec233a36e, type: 3}
 --- !u!1001 &690027142
 PrefabInstance:
   m_ObjectHideFlags: 0
